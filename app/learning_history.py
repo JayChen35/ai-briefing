@@ -11,7 +11,7 @@ PROMPT_LIMIT = 8
 HERE = Path(__file__).resolve().parent
 PATTERNS = {
     key: re.compile(pattern, re.IGNORECASE)
-    for key, pattern in json.loads((HERE / "concepts.json").read_text()).items()
+    for key, pattern in json.loads((HERE / "config/concepts.json").read_text(encoding="utf-8")).items()
 }
 CONCEPT_ID = re.compile(r"^[a-z][a-z0-9]*(?:-[a-z0-9]+){0,5}$")
 

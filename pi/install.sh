@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Install into distinct systemd accounts. No timers are enabled here.
 set -euo pipefail
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 
 if [[ $EUID -ne 0 ]]; then
-  printf '%s\n' 'Run sudo bash install.sh on the Pi.'
+  printf '%s\n' 'Run sudo bash pi/install.sh from the repo root on the Pi.'
   exit 2
 fi
 if [[ ! -d /run/systemd/system ]]; then
@@ -40,15 +40,19 @@ for spec in 'aibrief-mail:/var/lib/ai-briefing' 'aibrief-editor:/var/lib/ai-brie
     exit 2
   fi
 done
-install -d -m 0755 /opt/ai-briefing /opt/ai-briefing/app /opt/ai-briefing/app/fixtures
+install -d -m 0755 /opt/ai-briefing /opt/ai-briefing/app \
+  /opt/ai-briefing/app/{config,fixtures,llm,templates}
 install -d -m 0750 /etc/ai-briefing
 chmod 0750 /etc/ai-briefing
 # The root-owned config directory is traversable by the editor account for the optional key.
 chgrp aibrief-editor /etc/ai-briefing
 install -d -m 0700 -o aibrief-mail -g aibrief-mail /var/lib/ai-briefing
 install -d -m 0700 -o aibrief-editor -g aibrief-editor /var/lib/ai-briefing-editor /var/lib/ai-briefing-editor/work
-install -m 0644 app/*.py app/*.json app/*.txt app/issue_template.html /opt/ai-briefing/app/
+install -m 0644 app/*.py /opt/ai-briefing/app/
+install -m 0644 app/config/*.json /opt/ai-briefing/app/config/
 install -m 0644 app/fixtures/*.json /opt/ai-briefing/app/fixtures/
+install -m 0644 app/llm/* /opt/ai-briefing/app/llm/
+install -m 0644 app/templates/*.html /opt/ai-briefing/app/templates/
 python3 -m venv /opt/ai-briefing/.venv
 /opt/ai-briefing/.venv/bin/python -m pip install -r requirements.txt
 first_day="$(python3 -c 'from datetime import datetime,timedelta; from zoneinfo import ZoneInfo; print(datetime.now(ZoneInfo("America/Los_Angeles")).date()+timedelta(days=1))')"
@@ -72,7 +76,7 @@ BRIEFING_EDITOR_BIN=/var/lib/ai-briefing-editor/.local/bin/codex
 # BRIEFING_EDITOR_KEY_FILE=/etc/ai-briefing/anthropic.key
 CONFIG
 fi
-install -m 0755 enable.sh /opt/ai-briefing/enable.sh
-install -m 0644 systemd/* /etc/systemd/system/
+install -m 0755 pi/enable.sh /opt/ai-briefing/enable.sh
+install -m 0644 pi/systemd/* /etc/systemd/system/
 systemctl daemon-reload
 printf '%s\n' 'Installed the briefing and the editor service. Set your Gmail address and authorize before enabling timers.'

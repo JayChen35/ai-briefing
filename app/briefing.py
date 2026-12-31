@@ -28,6 +28,7 @@ import local_editor
 import gmail_delivery
 import release_watch
 from reader import instinct_packet, render
+from sample_issue import sample_issue
 
 
 HERE = Path(__file__).resolve().parent
@@ -244,31 +245,14 @@ def collect(config, watch=False):
 class Archive:
     """Create immutable objects. The surrounding job may safely retry a run."""
 
-    def __init__(self, directory, bucket_name=None):
+    def __init__(self, directory):
         self.directory = Path(directory)
-        self.bucket = None
-        if bucket_name:
-            from google.cloud import storage
-            self.bucket = storage.Client().bucket(bucket_name)
 
     def read(self, key):
-        if self.bucket:
-            from google.api_core.exceptions import NotFound
-            try:
-                return self.bucket.blob(key).download_as_bytes()
-            except NotFound:
-                return None
         path = self.directory / key
         return path.read_bytes() if path.is_file() else None
 
-    def put_once(self, key, contents, content_type="application/json"):
-        if self.bucket:
-            from google.api_core.exceptions import PreconditionFailed
-            try:
-                self.bucket.blob(key).upload_from_string(contents, content_type=content_type, if_generation_match=0)
-                return True
-            except PreconditionFailed:
-                return False
+    def put_once(self, key, contents):
         path = self.directory / key
         path.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.NamedTemporaryFile(dir=path.parent) as temp:
@@ -391,7 +375,6 @@ def validate_editorial(data, items, previous=()):
 
 
 def use_model(items, previous):
-    policies = (HERE / "editor_prompt.txt").read_text()
     packet = [{"id":x.id, "title":x.title, "source":x.source, "tier":x.tier,
                "topic":x.topic, "excerpt":x.excerpt, "card_eligible":card_eligible(x),
                "concept_keys":learning_history.concepts_of(x)} for x in items]
@@ -400,6 +383,7 @@ def use_model(items, previous):
     if socket_path:
         data = local_editor.request(socket_path, evidence_packet)
         return validate_editorial(data, items, previous)
+    policies = (HERE / "llm/BRIEFING_EDITOR_INSTRUCTIONS.md").read_text(encoding="utf-8")
     token = os.environ["BRIEFING_MODEL_KEY"]
     model = os.environ["BRIEFING_MODEL"]
     endpoint = os.environ.get("BRIEFING_MODEL_BASE", "https://api.openai.com/v1").rstrip("/")
@@ -434,9 +418,9 @@ def origins(items):
 
 
 def write_issue_views(archive, destination, issue, send=False):
-    archive.put_once(destination + "/issue.html", render(issue).encode(), "text/html; charset=utf-8")
+    archive.put_once(destination + "/issue.html", render(issue).encode())
     text_key = destination + "/instinct.txt"
-    archive.put_once(text_key, instinct_packet(issue).encode(), "text/plain; charset=utf-8")
+    archive.put_once(text_key, instinct_packet(issue).encode())
     if send:
         key = "issue/" + issue["day"]
         subject = f'[AI Briefing] Catch-up — {issue["day"]}'
@@ -563,7 +547,7 @@ def watch(args, config, archive):
 
 
 def send_commissioning_test(archive, day, sender):
-    packet = (HERE / "AI_Briefing_Instinct.txt").read_text(encoding="utf-8")
+    packet = instinct_packet(sample_issue())
     label = "\n\nCOMMISSIONING TEST · This is the accepted sample, sent to verify your personal Gmail and Instinct setup.\n"
     body = packet.replace("\n\n", label + "\n", 1)
     key = f"commissioning/{day}"
@@ -574,9 +558,8 @@ def send_commissioning_test(archive, day, sender):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("task", choices=("issue", "watch", "gmail-check", "gmail-test"))
-    parser.add_argument("--config", type=Path, default=HERE / "sources.json")
+    parser.add_argument("--config", type=Path, default=HERE / "config/sources.json")
     parser.add_argument("--archive", type=Path, default=Path("out"))
-    parser.add_argument("--bucket", default=os.environ.get("BRIEFING_BUCKET"))
     parser.add_argument("--fixture", type=Path)
     parser.add_argument("--day", type=date.fromisoformat)
     parser.add_argument("--use-model", action="store_true")
@@ -597,7 +580,7 @@ def main():
         if not edition_due(day, first_day):
             print(f"Off day: {day}. No edition sent.")
             return
-    archive = Archive(args.archive, args.bucket)
+    archive = Archive(args.archive)
     if args.task == "gmail-test":
         send_commissioning_test(archive, day, gmail_delivery.GmailSender.from_env())
         print("Commissioning email submitted to personal Gmail.")

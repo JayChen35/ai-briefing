@@ -22,7 +22,7 @@ def main():
     state = os.environ.get("STATE_DIRECTORY", "/var/lib/ai-briefing")
     if job == "alert-test":
         sender = gmail_delivery.GmailSender.from_env()
-        archive = briefing.Archive(state, None)
+        archive = briefing.Archive(state)
         gmail_delivery.deliver_once(
             archive,
             sender,
@@ -44,7 +44,7 @@ def main():
     args = list(COMMANDS[job])
     if job == "issue" and os.environ.get("BRIEFING_EDITOR", "off") != "off":
         args += ["--use-model"]
-    sys.argv[1:] = args + ["--archive", state, "--bucket", ""]
+    sys.argv[1:] = args + ["--archive", state]
     briefing.main()
 
 

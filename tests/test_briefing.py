@@ -10,12 +10,12 @@ from zoneinfo import ZoneInfo
 
 import briefing
 import learning_history
-from render_sample import sample_issue
+from sample_issue import sample_issue
 
 
-HERE = Path(__file__).resolve().parent
-CONFIG = json.loads((HERE / "sources.json").read_text())
-FIXTURE = HERE / "fixtures" / "rsi.json"
+APP = Path(__file__).resolve().parents[1] / "app"
+CONFIG = json.loads((APP / "config/sources.json").read_text())
+FIXTURE = APP / "fixtures/rsi.json"
 UTC = timezone.utc
 
 

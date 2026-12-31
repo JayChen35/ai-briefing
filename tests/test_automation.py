@@ -14,8 +14,8 @@ import release_watch
 
 
 UTC = timezone.utc
-HERE = Path(__file__).resolve().parent
-CONFIG = json.loads((HERE / "sources.json").read_text())
+APP = Path(__file__).resolve().parents[1] / "app"
+CONFIG = json.loads((APP / "config/sources.json").read_text())
 
 
 class AutomationTest(TestCase):
@@ -61,7 +61,7 @@ class AutomationTest(TestCase):
         with TemporaryDirectory() as tmp:
             archive = briefing.Archive(tmp)
             day = date(2026,12,30)
-            args = SimpleNamespace(fixture=HERE / "fixtures/rsi.json", use_model=False, send=True)
+            args = SimpleNamespace(fixture=APP / "fixtures/rsi.json", use_model=False, send=True)
             tz = ZoneInfo(CONFIG["timezone"])
             sender = Mock()
             sender.prepare.side_effect = OSError("refresh failed")

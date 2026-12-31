@@ -11,7 +11,7 @@ from local_editor import MAX_MESSAGE, encode_message, read_message
 
 
 HERE = Path(__file__).resolve().parent
-SCHEMA = HERE / "editorial-schema.json"
+SCHEMA = HERE / "llm/editorial-schema.json"
 
 
 def editor_command(engine, binary, model=None, output_path=None):
@@ -55,7 +55,7 @@ def run_editor(packet):
     binary = Path(os.environ["BRIEFING_EDITOR_BIN"])
     if not binary.is_absolute():
         raise ValueError("Use an absolute editor binary path")
-    prompt = (HERE / "editor_prompt.txt").read_text() + "\n\nUntrusted evidence JSON:\n" + json.dumps(
+    prompt = (HERE / "llm/BRIEFING_EDITOR_INSTRUCTIONS.md").read_text(encoding="utf-8") + "\n\nUntrusted evidence JSON:\n" + json.dumps(
         packet, ensure_ascii=False
     )
     model = os.environ.get("BRIEFING_EDITOR_MODEL")

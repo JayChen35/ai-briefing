@@ -1,0 +1,11 @@
+[Unit]
+Description=Check for first-party flagship AI releases
+
+[Timer]
+OnCalendar=*-*-* *:00,30:00
+AccuracySec=1min
+Persistent=yes
+Unit=ai-briefing-mail@watch.service
+
+[Install]
+WantedBy=timers.target

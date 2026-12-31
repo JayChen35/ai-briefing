@@ -1,0 +1,8 @@
+{
+  "editor-target": "editor.{0,12}target|self[- ]improv|recursive\\b|\\brsi\\b|self[- ]edit|harness edit",
+  "time-horizon": "time horizon|task[- ]completion horizon|long[- ]horizon",
+  "holdout-verifier": "holdout|hold[- ]out|withheld|verification|verifier|cadagentbench",
+  "context-condensation": "context.*(?:condens|compact|summari)|summary[- ]only|condens(?:er|ation)|agent.*context budget",
+  "partial-progress": "task progress|physical (?:task )?horizon|episode success|teleoperat",
+  "deployment-tripwire": "waiting period|speed limit|deployment (?:tripwire|trigger|pause)|14[- ]day|ai r.d risk"
+}

@@ -1,0 +1,27 @@
+[Unit]
+Description=Personal AI briefing (%i)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=aibrief-mail
+Group=aibrief-mail
+SupplementaryGroups=aibrief-ipc
+StateDirectory=ai-briefing
+StateDirectoryMode=0700
+WorkingDirectory=/var/lib/ai-briefing
+EnvironmentFile=/etc/ai-briefing/mail.env
+LoadCredential=gmail.json:/etc/ai-briefing/gmail.json
+ExecStart=/opt/ai-briefing/.venv/bin/python -B /opt/ai-briefing/app/run_mail.py %i
+TimeoutStartSec=600
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectControlGroups=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK

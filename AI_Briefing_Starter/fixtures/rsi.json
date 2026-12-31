@@ -1,0 +1,76 @@
+[
+  {
+    "id": "dddb47cfb9befdde0670",
+    "title": "Anthropic pilots a 14-day AI R&D waiting period",
+    "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+    "date": "2026-12-21T00:00:00+00:00",
+    "source": "Anthropic",
+    "tier": "primary",
+    "topic": "Frontier",
+    "excerpt": "Anthropic announced a pilot limiting certain internal uses of a newly trained model for capabilities research while selected safety work could continue.",
+    "social": [],
+    "watch": true
+  },
+  {
+    "id": "f2047e18e75caa8edd40",
+    "title": "Waiting for Gödel evaluates the next harness edit",
+    "url": "https://arxiv.org/abs/2612.06167",
+    "date": "2026-12-03T00:00:00+00:00",
+    "source": "arXiv",
+    "tier": "preprint",
+    "topic": "Research",
+    "excerpt": "Across five models and three benchmarks, editing a harness improved task scores, while increases in editing ability were inconsistent.",
+    "social": [],
+    "watch": false
+  },
+  {
+    "id": "4a4ac6dd3283dd0620ae",
+    "title": "METR assesses AI-assisted R&D at Anthropic",
+    "url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment",
+    "date": "2026-11-05T00:00:00+00:00",
+    "source": "METR",
+    "tier": "independent",
+    "topic": "Safety",
+    "excerpt": "Editorial revisit. METR assessed AI-assisted research with internal data and interviews. This assessment was originally published November 5.",
+    "social": [],
+    "watch": false
+  },
+  {
+    "id": "9f41a3a771b3fb9ff798",
+    "title": "OpenHands fixes repeated context condensation",
+    "url": "https://github.com/OpenHands/software-agent-sdk/pull/7376",
+    "date": "2026-12-09T00:00:00+00:00",
+    "source": "OpenHands/software-agent-sdk",
+    "tier": "maintainer",
+    "topic": "Builders",
+    "excerpt": "OpenHands merged a fix for a summary-only context state that could trigger repeated condensation in a long conversation.",
+    "social": [],
+    "watch": false
+  },
+  {
+    "id": "e5ca550e9562608be762",
+    "title": "CADAgentBench shows in-loop checks can miss final failures",
+    "url": "https://arxiv.org/abs/2612.06015",
+    "date": "2026-12-03T00:00:00+00:00",
+    "source": "arXiv",
+    "tier": "preprint",
+    "topic": "Physical AI",
+    "excerpt": "Agents attempting mechanical design sometimes satisfied in-loop checks and still failed isolated verification.",
+    "social": [],
+    "watch": false
+  },
+  {
+    "id": "5996051b889edd021e24",
+    "title": "What the Claude 5.6 benchmark discussion measured",
+    "url": "https://www.advanceintelligence.ai/2026-12-21",
+    "date": "2026-12-21T00:00:00+00:00",
+    "source": "Advance Intelligence",
+    "tier": "commentary",
+    "topic": "Frontier",
+    "excerpt": "A release-day roundup links to this Artificial Analysis thread https://x.com/ArtificialAnlys/status/2135099265554997386 and its broader benchmark coverage.",
+    "social": [
+      "https://x.com/ArtificialAnlys/status/2135099265554997386"
+    ],
+    "watch": false
+  }
+]

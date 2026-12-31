@@ -1,0 +1,28 @@
+[Unit]
+Description=Isolated AI briefing editor
+After=network-online.target
+
+[Service]
+Type=exec
+User=aibrief-editor
+Group=aibrief-editor
+StateDirectory=ai-briefing-editor
+StateDirectoryMode=0700
+WorkingDirectory=/var/lib/ai-briefing-editor/work
+EnvironmentFile=/etc/ai-briefing/editor.env
+ExecStart=/opt/ai-briefing/.venv/bin/python -B /opt/ai-briefing/app/editor_service.py
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+RuntimeMaxSec=135
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+InaccessiblePaths=-/var/lib/ai-briefing -/etc/ai-briefing/gmail.json -/etc/ai-briefing/mail.env
+ProtectSystem=strict
+ProtectHome=yes
+ProtectControlGroups=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK

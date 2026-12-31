@@ -1,0 +1,7 @@
+Set up a recurring Gmail check or Gmail arrival trigger, whichever you actually support. Check only my personal Gmail account and only email sent from my own personal Gmail address. Include Gmail’s AI Briefing label and archived or already-read messages. Keep your own record of processed message IDs so you handle each new message only once.
+
+For a subject beginning “[AI Briefing] Catch-up”, read the full plain-text email body and follow its instructions to create a private Catch-up File. Keep the card height and controls stable, use the supplied evidence and visuals, and keep the labeled source chips. In iMessage, send me one short plain-text summary and its private link. Keep the File private.
+
+For a subject beginning “[AI Alert]” with VERIFIED BREAKING in the body, send me a separate iMessage with 🚨, the headline in bold if supported, and the official source link. The private File step applies to Catch-up only. Keep any TEST REPLAY label on a test message.
+
+Stay quiet when there is no unprocessed match. Tell me which Gmail trigger or recurring schedule you actually saved. If you can’t do this unattended, say so.

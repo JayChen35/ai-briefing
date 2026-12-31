@@ -1,0 +1,14 @@
+[Unit]
+Description=Local-only AI briefing editor socket
+
+[Socket]
+ListenStream=/run/ai-briefing-editor.sock
+Accept=yes
+SocketUser=root
+SocketGroup=aibrief-ipc
+SocketMode=0660
+RemoveOnStop=yes
+MaxConnections=1
+
+[Install]
+WantedBy=sockets.target

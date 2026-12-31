@@ -1,0 +1,66 @@
+{
+  "type": "object",
+  "properties": {
+    "headline": {"type": "string"},
+    "deck": {"type": "string"},
+    "cards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string"},
+          "headline": {"type": "string"},
+          "why": {"type": "string"},
+          "caveat": {"type": "string"},
+          "visual": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "caption": {"type": "string"},
+                  "label": {"type": "string"},
+                  "steps": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "label": {"type": "string"},
+                        "detail": {"type": "string"}
+                      },
+                      "required": ["label", "detail"],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": ["caption", "label", "steps"],
+                "additionalProperties": false
+              },
+              {"type": "null"}
+            ]
+          }
+        },
+        "required": ["id", "headline", "why", "caveat", "visual"],
+        "additionalProperties": false
+      }
+    },
+    "deep_dive": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "concept": {"type": "string"},
+          "title": {"type": "string"},
+          "method": {"type": "string"},
+          "example": {"type": "string"},
+          "check": {"type": "string"},
+          "ids": {"type": "array", "items": {"type": "string"}},
+          "advance": {"type": ["string", "null"]}
+        },
+        "required": ["concept", "title", "method", "example", "check", "ids", "advance"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["headline", "deck", "cards", "deep_dive"],
+  "additionalProperties": false
+}
